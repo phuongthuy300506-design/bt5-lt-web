@@ -16,6 +16,9 @@
             --bg-surface: rgba(23, 33, 54, 0.86);
             --bg-input: rgba(11, 17, 32, 0.9);
             --border-subtle: rgba(148, 163, 184, 0.16);
+            --accent-red: #ef4444;
+            --accent-rose: #f43f5e;
+            --accent-indigo: #6366f1;
         }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -28,7 +31,9 @@
             display: flex;
             flex-direction: column;
         }
-        .main-wrapper { flex: 1 0 auto; }
+        .main-wrapper {
+            flex: 1 0 auto;
+        }
         .navbar-glass {
             background: rgba(10, 15, 29, 0.82);
             backdrop-filter: blur(14px);
@@ -36,29 +41,53 @@
             border-bottom: 1px solid var(--border-subtle);
         }
         .brand-badge {
-            width: 36px; height: 36px; border-radius: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             background: linear-gradient(135deg, #ef4444, #f97316);
-            display: inline-flex; align-items: center; justify-content: center;
-            color: #fff; box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.35);
         }
-        .nav-pill-link { border-radius: 10px; padding: 0.45rem 0.9rem !important; transition: all 0.2s ease; }
-        .nav-pill-link:hover { background: rgba(148, 163, 184, 0.12); color: #fff !important; }
-        .nav-pill-link.active-pill { background: rgba(239, 68, 68, 0.16); color: #fda4af !important; font-weight: 600; }
+        .nav-pill-link {
+            border-radius: 10px;
+            padding: 0.45rem 0.9rem !important;
+            transition: all 0.2s ease;
+        }
+        .nav-pill-link:hover {
+            background: rgba(148, 163, 184, 0.12);
+            color: #fff !important;
+        }
+        .nav-pill-link.active-pill {
+            background: rgba(239, 68, 68, 0.16);
+            color: #fda4af !important;
+            font-weight: 600;
+        }
         .panel-card {
             background: var(--bg-surface);
             backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--border-subtle);
             border-radius: 18px;
             box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38);
         }
-        .feature-card { transition: transform 0.22s ease, border-color 0.22s ease; }
-        .feature-card:hover { transform: translateY(-4px); border-color: rgba(239, 68, 68, 0.4); }
+        .feature-card {
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(239, 68, 68, 0.4);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.48);
+        }
         .form-control-dark, .form-select-dark {
             background-color: var(--bg-input);
             border: 1px solid var(--border-subtle);
             color: #f8fafc;
             border-radius: 10px;
             padding: 0.62rem 0.9rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .form-control-dark:focus, .form-select-dark:focus {
             background-color: #0b1120;
@@ -66,7 +95,9 @@
             color: #ffffff;
             box-shadow: 0 0 0 0.22rem rgba(244, 63, 94, 0.2);
         }
-        .form-control-dark::placeholder { color: #64748b; }
+        .form-control-dark::placeholder {
+            color: #64748b;
+        }
         .input-group-dark .input-group-text {
             background-color: rgba(15, 23, 42, 0.95);
             border: 1px solid var(--border-subtle);
@@ -74,15 +105,55 @@
         }
         .btn-gradient {
             background: linear-gradient(135deg, #ef4444 0%, #e11d48 100%);
-            border: none; color: #fff; border-radius: 10px;
+            border: none;
+            color: #fff;
+            border-radius: 10px;
             box-shadow: 0 8px 20px rgba(225, 29, 72, 0.32);
             transition: all 0.2s ease;
         }
         .btn-gradient:hover {
             background: linear-gradient(135deg, #dc2626 0%, #be123c 100%);
-            color: #fff; transform: translateY(-1px);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(225, 29, 72, 0.42);
         }
-        .alert-modern { border-radius: 12px; backdrop-filter: blur(8px); }
+        .table-dark-custom {
+            --bs-table-bg: transparent;
+            --bs-table-border-color: var(--border-subtle);
+            --bs-table-hover-bg: rgba(51, 65, 85, 0.38);
+        }
+        .table-dark-custom thead th {
+            background-color: rgba(15, 23, 42, 0.65);
+            border-bottom: 1px solid var(--border-subtle);
+            padding-top: 0.85rem;
+            padding-bottom: 0.85rem;
+        }
+        .pagination-dark .page-link {
+            background-color: rgba(15, 23, 42, 0.85);
+            border-color: var(--border-subtle);
+            color: #cbd5e1;
+            border-radius: 8px;
+            margin: 0 2px;
+        }
+        .pagination-dark .page-link:hover {
+            background-color: rgba(51, 65, 85, 0.8);
+            color: #ffffff;
+        }
+        .pagination-dark .page-item.active .page-link {
+            background: linear-gradient(135deg, #ef4444, #e11d48);
+            border-color: transparent;
+            color: #ffffff;
+        }
+        .pagination-dark .page-item.disabled .page-link {
+            background-color: rgba(15, 23, 42, 0.4);
+            border-color: rgba(30, 41, 59, 0.6);
+            color: #475569;
+        }
+        .alert-modern {
+            border-radius: 12px;
+            border: 1px solid transparent;
+            backdrop-filter: blur(8px);
+        }
     </style>
 </head>
 <body>
@@ -91,7 +162,7 @@
     <div class="container">
         <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="<c:url value='/home'/>">
             <span class="brand-badge"><i class="fa-solid fa-layer-group"></i></span>
-            <span>HCMUTE <span class="text-danger">PORTAL</span></span>
+            <span class="tracking-tight">HCMUTE <span class="text-danger">PORTAL</span></span>
         </a>
 
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
@@ -107,6 +178,20 @@
                         <i class="fa-solid fa-house me-1"></i>Trang chủ
                     </a>
                 </li>
+                <c:if test="${sessionScope.account != null && sessionScope.account.roleid == 1}">
+                    <li class="nav-item">
+                        <a class="nav-link nav-pill-link ${activeNav == 'categories' ? 'active-pill' : ''}"
+                           href="<c:url value='/admin/categories'/>">
+                            <i class="fa-solid fa-tags me-1 text-warning"></i>Quản lý Category
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-pill-link ${activeNav == 'users' ? 'active-pill' : ''}"
+                           href="<c:url value='/admin/users'/>">
+                            <i class="fa-solid fa-users-gear me-1 text-info"></i>Quản lý User
+                        </a>
+                    </li>
+                </c:if>
             </ul>
 
             <div class="d-flex align-items-center gap-2">
@@ -133,6 +218,18 @@
                                         <i class="fa-solid fa-id-card me-2 text-info"></i>Hồ sơ cá nhân
                                     </a>
                                 </li>
+                                <c:if test="${sessionScope.account.roleid == 1}">
+                                    <li>
+                                        <a class="dropdown-item py-2" href="<c:url value='/admin/categories'/>">
+                                            <i class="fa-solid fa-tags me-2 text-warning"></i>CRUD Category
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item py-2" href="<c:url value='/admin/users'/>">
+                                            <i class="fa-solid fa-users me-2 text-primary"></i>CRUD User
+                                        </a>
+                                    </li>
+                                </c:if>
                                 <li><hr class="dropdown-divider border-secondary"></li>
                                 <li>
                                     <a class="dropdown-item py-2 text-danger" href="<c:url value='/logout'/>">

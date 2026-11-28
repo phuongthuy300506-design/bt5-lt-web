@@ -37,7 +37,9 @@ public class AuthController {
 
         User existing = (User) session.getAttribute(Constants.SESSION_ACCOUNT);
         if (existing != null) {
-            return "redirect:/home";
+            return Integer.valueOf(Constants.ROLE_ADMIN).equals(existing.getRoleid())
+                    ? "redirect:/admin/categories"
+                    : "redirect:/home";
         }
 
         Cookie[] cookies = request.getCookies();
@@ -105,6 +107,9 @@ public class AuthController {
         cookie.setHttpOnly(true);
         response.addCookie(cookie);
 
+        if (user.getRoleid() != null && user.getRoleid() == Constants.ROLE_ADMIN) {
+            return "redirect:/admin/categories";
+        }
         return "redirect:/home";
     }
 

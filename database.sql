@@ -1,7 +1,6 @@
 -- =============================================================
 -- TRUONG DAI HOC SU PHAM KY THUAT TP.HCM (HCMUTE)
 -- MON HOC: LAP TRINH WEB - BAI TAP 5 (SPRING BOOT 4 + JSP/JSTL)
--- YEU CAU 1: DANG KY, DANG NHAP, DANG XUAT
 -- CO SO DU LIEU: webst2 (SQL Server)
 -- =============================================================
 
@@ -31,6 +30,17 @@ BEGIN
         [status] INT NOT NULL DEFAULT 1, -- 1: Hoat dong, 0: Khoa
         [code] VARCHAR(50) NULL,
         [createddate] DATE NULL
+    );
+END
+GO
+
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE name='categories' AND xtype='U')
+BEGIN
+    CREATE TABLE categories (
+        [CategoryId] INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+        [CategoryName] NVARCHAR(150) NOT NULL,
+        [Images] NVARCHAR(500) NULL,
+        [Status] INT NOT NULL DEFAULT 1
     );
 END
 GO
